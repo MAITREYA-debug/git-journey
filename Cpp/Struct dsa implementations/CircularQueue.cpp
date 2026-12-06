@@ -1,111 +1,105 @@
-
 #include <iostream>
+
+// QUEUES Circular Queue Program.... #include<iostream>
 using namespace std;
-
-class CircularQueue {
-private:
-    int arr[5];
-    int front, rear;
-    int size;
-
-public:
-    // Constructor
-    CircularQueue() {
-        front = -1;
-        rear = -1;
-        size = 5;
-    }
-
-    // Insert element
-    void enqueue(int value) {
-
-        // Check if queue is full
-        if ((rear + 1) % size == front) {
-            cout << "Queue Overflow!" << endl;
-            return;
-        }
-
-        // First element
-        if (front == -1) {
-            front = 0;
-        }
-
-        // Move rear circularly
-        rear = (rear + 1) % size;
-
-        arr[rear] = value;
-
-        cout << value << " inserted" << endl;
-    }
-
-    // Delete element
-    void dequeue() {
-
-        // Check if queue is empty
-        if (front == -1) {
-            cout << "Queue Underflow!" << endl;
-            return;
-        }
-
-        cout << arr[front] << " deleted" << endl;
-
-        // Only one element present
-        if (front == rear) {
-            front = rear = -1;
-        }
-        else {
-            // Move front circularly
-            front = (front + 1) % size;
-        }
-    }
-
-    // Display queue
-    void display() {
-
-        if (front == -1) {
-            cout << "Queue is Empty!" << endl;
-            return;
-        }
-
-        cout << "Queue elements: ";
-
-        int i = front;
-
-        while (true) {
-            cout << arr[i] << " ";
-
-            if (i == rear)
-                break;
-
-            i = (i + 1) % size;
-        }
-
-        cout << endl;
-    }
+#define MAX    5
+ struct process {
+    int id;
+    int bt;
 };
-
-int main() {
-
-    CircularQueue q;
-
-    q.enqueue(10);
-    q.enqueue(20);
-    q.enqueue(30);
-    q.enqueue(40);
-    q.enqueue(50);
-
-    q.display();
-
-    q.dequeue();
-    q.dequeue();
-
-    q.display();
-
-    q.enqueue(60);
-    q.enqueue(70);
-
-    q.display();
-
-    return 0;
+process queue[MAX];
+int front = -1, rear = -1;
+void enqueue(process value)
+{
+    if ((rear + 1) % MAX == front)
+    {
+        cout << "Queue is full";
+        return;
+    }
+    if (front == -1)
+    {
+        front = 0;
+    }
+    rear = (rear + 1) % MAX;
+    queue[rear] = value;
+    return;
+}
+process dequeue()
+{
+    process cpu = queue[front];
+    if (front == rear)
+    {
+        front = rear = -1;
+    }
+    else
+    {
+        front = (front + 1) % MAX;
+    }
+    return cpu;
 }
 
+void display()
+{
+    int i;
+    if (front == -1)
+    {
+        cout << "Queue is empty";
+        return;
+    }
+    for (i = front; i != rear; i = (i + 1) % MAX)
+    {
+        cout << queue[i].id << " ";
+    }
+    cout << queue[rear].id << " ";
+}
+int main()
+{
+    int n, i;
+    int quantum;
+    process p;
+    cout << "Enter number of processes:";
+    cin >> n;
+    if (n < 1 || n > MAX)
+    {
+        cout << "Invalid number of process" << endl;
+        return 0;
+    }
+    for (i = 1; i <= n; i++)
+    {
+        p.id = i;
+        cout << "Enter Burst Time for Process p" << i << " " << endl;
+        cin >> p.bt;
+        if (p.bt < 1)
+        {
+            cout << "Burst time must be positive value" << endl;
+            return 0;
+        }
+        enqueue(p);
+    }
+    cout << "Enter time quantum" << endl;
+    cin >> quantum;
+    if (quantum < 1)
+    {
+        cout << "Time quantum must be positive" << endl;
+        return 0;
+    }
+    cout << "Process Queue:" << endl;
+    display();
+    cout << "Process Execution:" << endl;
+    while (front != -1)
+    {
+        p = dequeue();
+        if (p.bt > quantum)
+        {
+            p.bt = p.bt - quantum;
+            cout << "Remaining Burst Time for Process:" << p.id << "is" << p.bt << endl;
+            enqueue(p);
+        }
+
+        else
+        {
+            p.bt = 0;
+            cout << "Process No." << p.id << "Completed" << endl;
+        }
+    }
+}
