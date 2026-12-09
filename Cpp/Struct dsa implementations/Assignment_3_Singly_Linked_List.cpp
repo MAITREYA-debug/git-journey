@@ -103,7 +103,7 @@ void delete_at_position(int pos)
         delete_at_beginning();
         return;
     }
-
+    
     Node* temp=head;
     int current=1;
     while(temp!=NULL && current+1<pos)
@@ -111,7 +111,7 @@ void delete_at_position(int pos)
         temp=temp->next;
         current++;
     }
-
+    
     if(pos<1 || temp==NULL || temp->next==NULL)
     {
         cout<<"Invalid position"<<endl;
