@@ -43,6 +43,7 @@ int applyOperator()
     valueStack[valueTop] = result;
     return 1;
 }
+
 void evaluate(char exp[])
 {
     int needValue = 1;
